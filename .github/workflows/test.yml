@@ -151,7 +151,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -333,7 +333,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -578,7 +578,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -708,7 +708,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         mem: 4096
         debug: true
@@ -775,7 +775,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         mem: 4096
         debug: true
@@ -913,7 +913,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1016,7 +1016,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in DragonflyBSD
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -1098,7 +1098,7 @@ jobs:
         echo "LOOKUP=$lookup" >>"$GITHUB_ENV"
     - name: Test in DragonflyBSD
       continue-on-error: true
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         debug: true
         dns-server: ${{ env.DNS_SERVER }}
@@ -1190,7 +1190,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in DragonflyBSD
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1238,7 +1238,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1355,7 +1355,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         mem: 4096
         debug: true
@@ -1415,7 +1415,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         mem: 4096
         debug: true
@@ -1493,7 +1493,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         mem: 4096
         debug: true
@@ -1552,7 +1552,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         mem: 4096
         debug: true
@@ -1624,7 +1624,7 @@ jobs:
     - name: Test in DragonflyBSD
       id: testerr
       continue-on-error: true
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1670,7 +1670,7 @@ jobs:
     - name: Test in DragonflyBSD
       id: testpass
       continue-on-error: true
-      uses: vmactions/dragonflybsd-vm@1f1311a6588fb5ada8cc8ccdaa19034a7e82654c
+      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
