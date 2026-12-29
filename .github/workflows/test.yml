@@ -42,7 +42,7 @@ jobs:
       matrix:
         release: [ "6.4.0", "6.4.1","6.4.2"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -63,6 +63,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # aarch64 on the x86 runner (TCG) is booted by the rsync matrix;
           # the sync transport itself does not depend on TCG vs KVM, so
           # these legs only repeat what the ubuntu-26.04-arm legs test.
@@ -151,7 +155,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -238,7 +242,7 @@ jobs:
       matrix:
         release: [ "6.4.0", "6.4.1","6.4.2"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -259,6 +263,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # aarch64 on the x86 runner (TCG) is booted by the rsync matrix;
           # the sync transport itself does not depend on TCG vs KVM, so
           # these legs only repeat what the ubuntu-26.04-arm legs test.
@@ -333,7 +341,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -476,7 +484,7 @@ jobs:
       matrix:
         release: [ "6.4.0", "6.4.1","6.4.2"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -497,6 +505,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # aarch64 on the x86 runner (TCG) is booted by the rsync matrix;
           # the sync transport itself does not depend on TCG vs KVM, so
           # these legs only repeat what the ubuntu-26.04-arm legs test.
@@ -578,7 +590,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -708,7 +720,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         mem: 4096
         debug: true
@@ -775,7 +787,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         mem: 4096
         debug: true
@@ -823,7 +835,7 @@ jobs:
       matrix:
         release: [ "6.4.0", "6.4.1","6.4.2"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -844,6 +856,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # Manual matrix excludes only; combos with no conf are auto-excluded.
           - release: "6.4.0"
             arch: aarch64
@@ -913,7 +929,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1016,7 +1032,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in DragonflyBSD
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -1098,7 +1114,7 @@ jobs:
         echo "LOOKUP=$lookup" >>"$GITHUB_ENV"
     - name: Test in DragonflyBSD
       continue-on-error: true
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         debug: true
         dns-server: ${{ env.DNS_SERVER }}
@@ -1154,7 +1170,7 @@ jobs:
       run: |
         set -e
         . conf/default.release.conf
-        ARCHES="aarch64 riscv64 powerpc64 sparc64 ppc64le s390x i386 loongarch64 armv7"
+        ARCHES="aarch64 riscv64 powerpc64 sparc64 ppc64le s390x i386 loongarch64 armv7 powerpc alpha"
         list=""
         [ -e "conf/${DEFAULT_RELEASE}.conf" ] && list='"x86_64"'
         for a in $ARCHES; do
@@ -1190,7 +1206,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in DragonflyBSD
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1238,7 +1254,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1355,7 +1371,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         mem: 4096
         debug: true
@@ -1415,7 +1431,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         mem: 4096
         debug: true
@@ -1493,7 +1509,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         mem: 4096
         debug: true
@@ -1552,7 +1568,7 @@ jobs:
     - name: Test in DragonflyBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         mem: 4096
         debug: true
@@ -1624,7 +1640,7 @@ jobs:
     - name: Test in DragonflyBSD
       id: testerr
       continue-on-error: true
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1670,7 +1686,7 @@ jobs:
     - name: Test in DragonflyBSD
       id: testpass
       continue-on-error: true
-      uses: vmactions/dragonflybsd-vm@c28b9fe72adb79fa3e6cc63b8ee8d9cdd0540056
+      uses: vmactions/dragonflybsd-vm@e9e83dd4b7e413e002ff2a651fa8061f292fb50e
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
